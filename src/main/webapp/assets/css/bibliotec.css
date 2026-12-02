@@ -168,6 +168,7 @@ input:focus, select:focus { outline: 2px solid #9fb8e6; border-color: #7f9fd9; }
 .c4 { background: var(--verde); }
 .c5 { background: var(--azul); }
 .c6 { background: var(--gris); }
+.tarjeta-libro .portada, .tarjeta-libro .cuerpo, .tarjeta-libro .nombre, .tarjeta-libro .autor, .tarjeta-libro .disp { display: block; }
 .tarjeta-libro .cuerpo { padding: 10px 12px 12px; }
 .tarjeta-libro .nombre { font-weight: 700; font-size: 12px; color: var(--azul); }
 .tarjeta-libro .autor { font-size: 11px; color: var(--suave); margin: 1px 0 6px; }
@@ -185,8 +186,8 @@ input:focus, select:focus { outline: 2px solid #9fb8e6; border-color: #7f9fd9; }
 .detalle h1 { font-size: 26px; font-weight: 800; color: var(--azul); }
 .detalle .autores { color: var(--suave); font-size: 15px; margin: 2px 0 14px; }
 .datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 20px; margin-bottom: 16px; }
-.datos dt { font-size: 10px; color: var(--suave); margin: 0; }
-.datos dd { font-size: 12px; font-weight: 700; margin: 0; }
+.dato-et { display: block; font-size: 10px; color: var(--suave); }
+.dato-val { display: block; font-size: 12px; font-weight: 700; }
 .estado-libro { background: #e8f5ed; border: 1px solid #c8e5d4; border-radius: 5px; padding: 10px 14px; margin-bottom: 14px; }
 .estado-libro strong { color: var(--verde); font-size: 14px; }
 .estado-libro.sin { background: #fdeeee; border-color: #f3c4c0; }
@@ -250,3 +251,18 @@ input:focus, select:focus { outline: 2px solid #9fb8e6; border-color: #7f9fd9; }
   .lateral { width: auto; display: flex; flex-wrap: wrap; gap: 6px; }
   .filtros { grid-template-columns: 1fr; }
 }
+
+/* ---------- Gestion de libros (RF-10) ---------- */
+.barra-titulo { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.barra-titulo .subtitulo { margin-bottom: 0; }
+.fila-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 14px; }
+.campo { margin-bottom: 14px; }
+.tabla .acciones-fila { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.est-baja { color: var(--suave); font-weight: 600; }
+.est-prestado { color: var(--naranja); font-weight: 600; }
+.formulario { background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: 20px; max-width: 760px; }
+.bloque { background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: 16px; margin-top: 22px; }
+.bloque h2 { font-size: 15px; font-weight: 800; color: var(--azul); margin-bottom: 10px; }
+.fila-inline { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.fila-inline > div { flex: 1; min-width: 160px; }
+@media (max-width: 800px) { .fila-3 { grid-template-columns: 1fr; } }

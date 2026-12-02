@@ -91,8 +91,9 @@ public class LibroDAO {
         EntityManager em = JpaUtil.crearEntityManager();
         try {
             return em.createQuery(
-                    "select count(e) from Ejemplar e where e.libro.id = :id", Long.class)
+                    "select count(e) from Ejemplar e where e.libro.id = :id and e.estado <> :baja", Long.class)
                 .setParameter("id", idLibro)
+                .setParameter("baja", EstadoEjemplar.BAJA)
                 .getSingleResult();
         } finally {
             em.close();
