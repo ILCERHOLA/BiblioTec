@@ -46,6 +46,7 @@ public class MisPrestamosServlet extends HttpServlet {
         }
         req.setAttribute("limite", ReglasPrestamo.limitePrestamos(actual.getRol()));
         req.setAttribute("prestamos", servicio.prestamosSinDevolverDeUsuario(actual.getId()));
+        req.setAttribute("historial", servicio.historialDeUsuario(actual.getId()));
         req.setAttribute("reservas", reservas.activasDeUsuario(actual.getId()));
         req.setAttribute("multas", multas);
         req.setAttribute("multasDias", dias);
