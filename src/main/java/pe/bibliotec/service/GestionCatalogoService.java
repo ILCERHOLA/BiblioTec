@@ -196,6 +196,13 @@ public class GestionCatalogoService {
         }
     }
 
+    /** RF-03: ejemplares de un libro que siguen en circulacion (sin los dados de baja). */
+    public List<Ejemplar> ejemplaresEnCirculacion(Integer idLibro) {
+        return ejemplaresDeLibro(idLibro).stream()
+                .filter(e -> e.getEstado() != EstadoEjemplar.BAJA)
+                .toList();
+    }
+
     private static Autor autorPorNombre(EntityManager em, String nombre) {
         return em.createQuery(
                 "select a from Autor a where lower(a.nombreCompleto) = :n", Autor.class)
