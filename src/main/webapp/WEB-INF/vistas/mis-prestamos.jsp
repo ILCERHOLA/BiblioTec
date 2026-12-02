@@ -86,6 +86,32 @@
       </table>
     </c:if>
 
+    <h2 class="subseccion">Historial de préstamos</h2>
+    <table class="tabla">
+      <thead>
+        <tr><th>Título</th><th>Prestado</th><th>Vencía</th><th>Devuelto</th><th class="der">Resultado</th></tr>
+      </thead>
+      <tbody>
+        <c:forEach var="h" items="${historial}">
+          <tr>
+            <td><c:out value="${h.ejemplar.libro.titulo}"/></td>
+            <td>${h.fechaPrestamoTexto}</td>
+            <td>${h.fechaVencimientoTexto}</td>
+            <td>${h.fechaDevolucionTexto}</td>
+            <td class="der">
+              <c:choose>
+                <c:when test="${h.devueltoConRetraso}"><span class="est-vencido">Con ${h.diasRetrasoDevolucion} día(s) de retraso</span></c:when>
+                <c:otherwise><span class="est-vigente">A tiempo</span></c:otherwise>
+              </c:choose>
+            </td>
+          </tr>
+        </c:forEach>
+        <c:if test="${empty historial}">
+          <tr><td colspan="5" style="text-align:center;color:#6b7488;padding:24px">Aún no tienes préstamos devueltos.</td></tr>
+        </c:if>
+      </tbody>
+    </table>
+
     <c:if test="${not empty multas}">
       <section class="multas" id="multas">
         <h2>Multas pendientes</h2>
