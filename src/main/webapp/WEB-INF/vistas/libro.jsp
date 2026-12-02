@@ -59,6 +59,31 @@
         </c:if>
       </div>
     </article>
+
+    <h2 class="subseccion">Ejemplares</h2>
+    <table class="tabla">
+      <thead>
+        <tr><th>Código de barras</th><th>Ubicación</th><th class="der">Estado</th></tr>
+      </thead>
+      <tbody>
+        <c:forEach var="e" items="${ejemplares}">
+          <tr>
+            <td><c:out value="${e.codigoBarras}"/></td>
+            <td><c:out value="${e.ubicacion}"/></td>
+            <td class="der">
+              <c:choose>
+                <c:when test="${e.estado.valor == 'disponible'}"><span class="est-vigente">Disponible</span></c:when>
+                <c:when test="${e.estado.valor == 'prestado'}"><span class="est-prestado">Prestado</span></c:when>
+                <c:otherwise><span class="est-prestado">Reservado</span></c:otherwise>
+              </c:choose>
+            </td>
+          </tr>
+        </c:forEach>
+        <c:if test="${empty ejemplares}">
+          <tr><td colspan="3" style="text-align:center;color:#6b7488;padding:24px">Este libro no tiene ejemplares en circulación.</td></tr>
+        </c:if>
+      </tbody>
+    </table>
   </main>
 </body>
 </html>

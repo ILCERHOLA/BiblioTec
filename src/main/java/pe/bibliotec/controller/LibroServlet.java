@@ -13,6 +13,7 @@ import pe.bibliotec.model.Prestamo;
 import pe.bibliotec.model.Reserva;
 import pe.bibliotec.model.Usuario;
 import pe.bibliotec.service.CatalogoService;
+import pe.bibliotec.service.GestionCatalogoService;
 import pe.bibliotec.service.PrestamoService;
 import pe.bibliotec.service.ReglaNegocioException;
 import pe.bibliotec.service.ReglasPrestamo;
@@ -26,6 +27,7 @@ public class LibroServlet extends HttpServlet {
     private final CatalogoService catalogo = new CatalogoService();
     private final PrestamoService prestamos = new PrestamoService();
     private final ReservaService reservas = new ReservaService();
+    private final GestionCatalogoService ejemplares = new GestionCatalogoService();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
@@ -39,6 +41,7 @@ public class LibroServlet extends HttpServlet {
         Usuario usuario = Flash.usuario(req);
         Flash.pasar(req);
         req.setAttribute("libro", libro.get());
+        req.setAttribute("ejemplares", ejemplares.ejemplaresEnCirculacion(id));
         req.setAttribute("plazoDias", ReglasPrestamo.diasPrestamo(usuario.getRol()));
         req.getRequestDispatcher("/WEB-INF/vistas/libro.jsp").forward(req, resp);
     }
