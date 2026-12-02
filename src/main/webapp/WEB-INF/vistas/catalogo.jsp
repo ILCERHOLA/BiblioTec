@@ -47,19 +47,19 @@
     <div class="rejilla">
       <c:forEach var="l" items="${libros}">
         <a class="tarjeta-libro" href="${ctx}/libro?id=${l.id}">
-          <div class="portada ${l.claseCubierta}"><c:out value="${l.titulo}"/></div>
-          <div class="cuerpo">
-            <div class="nombre"><c:out value="${l.titulo}"/></div>
-            <div class="autor"><c:out value="${l.autores}"/></div>
+          <span class="portada ${l.claseCubierta}"><c:out value="${l.titulo}"/></span>
+          <span class="cuerpo">
+            <span class="nombre"><c:out value="${l.titulo}"/></span>
+            <span class="autor"><c:out value="${l.autores}"/></span>
             <c:choose>
               <c:when test="${l.disponibles > 0}">
-                <div class="disp disp-si">Disponible: ${l.disponibles} ${l.disponibles == 1 ? 'ejemplar' : 'ejemplares'}</div>
+                <span class="disp disp-si">Disponible: ${l.disponibles} ${l.disponibles == 1 ? 'ejemplar' : 'ejemplares'}</span>
               </c:when>
               <c:otherwise>
-                <div class="disp disp-no">Sin ejemplares disponibles</div>
+                <span class="disp disp-no">Sin ejemplares disponibles</span>
               </c:otherwise>
             </c:choose>
-          </div>
+          </span>
         </a>
       </c:forEach>
       <c:if test="${empty libros}">

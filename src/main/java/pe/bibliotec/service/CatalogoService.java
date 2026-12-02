@@ -33,6 +33,21 @@ public class CatalogoService {
         return filas;
     }
 
+    /** Todos los libros con sus datos completos (panel de gestion). */
+    public List<LibroDetalle> todosDetalle() {
+        reservas.expirarVencidas();
+        List<LibroDetalle> filas = new ArrayList<>();
+        for (Libro l : libroDAO.buscar("", null)) {
+            filas.add(new LibroDetalle(
+                    l.getId(), l.getTitulo(), autores(l), l.getCategoria().getNombre(),
+                    l.getEditorial(), l.getAnioPublicacion(), l.getIsbn(),
+                    libroDAO.ubicacion(l.getId()),
+                    libroDAO.contarEjemplares(l.getId()),
+                    libroDAO.contarDisponibles(l.getId())));
+        }
+        return filas;
+    }
+
     public List<Categoria> categorias() {
         return libroDAO.categorias();
     }

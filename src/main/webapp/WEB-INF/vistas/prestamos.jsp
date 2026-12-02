@@ -14,14 +14,7 @@
 <body>
   <jsp:include page="/WEB-INF/vistas/fragmentos/cabecera.jsp"><jsp:param name="activo" value="panel"/></jsp:include>
   <div class="panel">
-    <aside class="lateral">
-      <a href="${ctx}/prestamos?vista=prestamo" class="${vista == 'prestamo' ? 'activo' : ''}">Registrar préstamo</a>
-      <a href="${ctx}/prestamos?vista=devolucion" class="${vista == 'devolucion' ? 'activo' : ''}">Registrar devolución</a>
-      <span title="Disponible en una próxima versión">Gestionar libros <small>Pronto</small></span>
-      <span title="Disponible en una próxima versión">Gestionar usuarios <small>Pronto</small></span>
-      <a href="${ctx}/prestamos?vista=multas" class="${vista == 'multas' ? 'activo' : ''}">Multas</a>
-      <span title="Disponible en una próxima versión">Reportes <small>Pronto</small></span>
-    </aside>
+    <jsp:include page="/WEB-INF/vistas/fragmentos/lateral.jsp"><jsp:param name="activa" value="${vista}"/></jsp:include>
 
     <main class="panel-contenido">
       <c:if test="${not empty mensaje}"><div class="aviso aviso-ok"><c:out value="${mensaje}"/></div></c:if>

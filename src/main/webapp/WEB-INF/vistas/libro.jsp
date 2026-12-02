@@ -26,12 +26,12 @@
         <h1><c:out value="${libro.titulo}"/></h1>
         <div class="autores"><c:out value="${libro.autores}"/></div>
 
-        <dl class="datos">
-          <div><dt>Editorial</dt><dd><c:out value="${libro.editorial}"/></dd></div>
-          <div><dt>Año de publicación</dt><dd><c:out value="${libro.anio}"/></dd></div>
-          <div><dt>ISBN</dt><dd><c:out value="${libro.isbn}"/></dd></div>
-          <div><dt>Ubicación</dt><dd><c:out value="${libro.ubicacion}"/></dd></div>
-        </dl>
+        <div class="datos">
+          <div><span class="dato-et">Editorial</span><span class="dato-val"><c:out value="${libro.editorial}"/></span></div>
+          <div><span class="dato-et">Año de publicación</span><span class="dato-val"><c:out value="${libro.anio}"/></span></div>
+          <div><span class="dato-et">ISBN</span><span class="dato-val"><c:out value="${libro.isbn}"/></span></div>
+          <div><span class="dato-et">Ubicación</span><span class="dato-val"><c:out value="${libro.ubicacion}"/></span></div>
+        </div>
 
         <div class="estado-libro ${libro.disponibles > 0 ? '' : 'sin'}">
           <c:choose>
