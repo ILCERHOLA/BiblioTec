@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import pe.bibliotec.model.Usuario;
 import pe.bibliotec.service.AuthService;
+import pe.bibliotec.service.ReglaNegocioException;
 
 /** P1: inicio de sesion. Segun el rol redirige al catalogo (A) o al panel del bibliotecario (B). */
 @WebServlet("/login")
@@ -38,7 +39,13 @@ public class LoginServlet extends HttpServlet {
         String clave = req.getParameter("clave");
         String perfil = req.getParameter("perfil");
 
-        Optional<Usuario> usuario = auth.autenticar(codigo, clave);
+        Optional<Usuario> usuario;
+        try {
+            usuario = auth.autenticar(codigo, clave);
+        } catch (ReglaNegocioException e) { // RN-11: cuenta bloqueada por intentos fallidos
+            rechazar(req, resp, codigo, e.getMessage());
+            return;
+        }
         if (usuario.isEmpty()) {
             rechazar(req, resp, codigo, "Código o contraseña incorrectos.");
             return;
