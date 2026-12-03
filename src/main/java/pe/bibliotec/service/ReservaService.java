@@ -29,7 +29,7 @@ public class ReservaService {
         return LocalDateTime.now(ZONA);
     }
 
-    /** Aparta un ejemplar disponible del libro para el usuario durante 48 horas. */
+    /** Aparta un ejemplar disponible durante 48 horas (RN-09: sin reserva duplicada ni libro ya prestado al usuario). */
     public Reserva reservar(Integer idUsuario, Integer idLibro) {
         return enTransaccion(em -> {
             expirarVencidas(em);
@@ -43,6 +43,9 @@ public class ReservaService {
             }
             if (dao.tieneActivaDelLibro(em, idUsuario, idLibro)) {
                 throw new ReglaNegocioException("Ya tienes una reserva activa de este libro.");
+            }
+            if (prestamoDAO.tienePrestamoSinDevolverDelLibro(em, idUsuario, idLibro)) {
+                throw new ReglaNegocioException("Ya tienes este libro en préstamo; devuélvelo antes de reservarlo de nuevo.");
             }
             Ejemplar ejemplar = dao.primerDisponibleBloqueado(em, idLibro)
                     .orElseThrow(() -> new ReglaNegocioException("No hay ejemplares disponibles para reservar."));

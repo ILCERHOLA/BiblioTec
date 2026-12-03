@@ -48,6 +48,17 @@ public class PrestamoDAO {
                 .getSingleResult();
     }
 
+    /** RN-09: indica si el usuario tiene sin devolver (vigente o vencido) un ejemplar del libro. */
+    public boolean tienePrestamoSinDevolverDelLibro(EntityManager em, Integer idUsuario, Integer idLibro) {
+        Long total = em.createQuery(
+                "select count(p) from Prestamo p "
+              + "where p.usuario.id = :u and p.ejemplar.libro.id = :l and p.fechaDevolucion is null", Long.class)
+                .setParameter("u", idUsuario)
+                .setParameter("l", idLibro)
+                .getSingleResult();
+        return total > 0;
+    }
+
     public boolean tieneMultaPendiente(EntityManager em, Integer idUsuario) {
         Long total = em.createQuery(
                 "select count(m) from Multa m "
