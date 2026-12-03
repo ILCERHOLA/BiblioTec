@@ -55,6 +55,12 @@ public class Usuario {
         return nombre.charAt(0) + nombre.substring(1).toLowerCase();
     }
     public void setEstado(EstadoUsuario estado) { this.estado = estado; }
+    public void setCodigo(String codigo) { this.codigo = codigo; }
+    public void setNombres(String nombres) { this.nombres = nombres; }
+    public void setApellidos(String apellidos) { this.apellidos = apellidos; }
+    public void setCorreo(String correo) { this.correo = correo; }
+    public void setClaveHash(String claveHash) { this.claveHash = claveHash; }
+    public void setRol(Rol rol) { this.rol = rol; }
 
     public String getNombreCompleto() {
         return nombres + " " + apellidos;
