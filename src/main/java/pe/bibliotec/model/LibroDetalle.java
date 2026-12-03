@@ -13,9 +13,17 @@ public class LibroDetalle {
     private final String ubicacion;
     private final long ejemplares;
     private final long disponibles;
+    private final long registrados;
 
     public LibroDetalle(Integer id, String titulo, String autores, String categoria, String editorial,
                         Integer anio, String isbn, String ubicacion, long ejemplares, long disponibles) {
+        this(id, titulo, autores, categoria, editorial, anio, isbn, ubicacion, ejemplares, disponibles, ejemplares);
+    }
+
+    /** registrados: todos los ejemplares del libro, incluidos los dados de baja. */
+    public LibroDetalle(Integer id, String titulo, String autores, String categoria, String editorial,
+                        Integer anio, String isbn, String ubicacion, long ejemplares, long disponibles,
+                        long registrados) {
         this.id = id;
         this.titulo = titulo;
         this.autores = autores;
@@ -26,6 +34,7 @@ public class LibroDetalle {
         this.ubicacion = ubicacion;
         this.ejemplares = ejemplares;
         this.disponibles = disponibles;
+        this.registrados = registrados;
     }
 
     public Integer getId() { return id; }
@@ -38,5 +47,7 @@ public class LibroDetalle {
     public String getUbicacion() { return ubicacion; }
     public long getEjemplares() { return ejemplares; }
     public long getDisponibles() { return disponibles; }
+    /** Ejemplares registrados, con los dados de baja; si es 0 el libro puede eliminarse. */
+    public long getRegistrados() { return registrados; }
     public String getClaseCubierta() { return LibroCatalogo.claseCubierta(id); }
 }
