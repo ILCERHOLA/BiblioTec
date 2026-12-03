@@ -266,3 +266,6 @@ input:focus, select:focus { outline: 2px solid #9fb8e6; border-color: #7f9fd9; }
 .fila-inline { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
 .fila-inline > div { flex: 1; min-width: 160px; }
 @media (max-width: 800px) { .fila-3 { grid-template-columns: 1fr; } }
+
+/* ---------- Gestion de usuarios (RF-11) ---------- */
+.formulario select, .fila-inline select { text-transform: capitalize; }
