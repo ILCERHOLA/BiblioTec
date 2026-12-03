@@ -100,6 +100,19 @@ public class LibroDAO {
         }
     }
 
+    /** Todos los ejemplares registrados del libro, incluidos los dados de baja (RN-13). */
+    public long contarRegistrados(Integer idLibro) {
+        EntityManager em = JpaUtil.crearEntityManager();
+        try {
+            return em.createQuery(
+                    "select count(e) from Ejemplar e where e.libro.id = :id", Long.class)
+                .setParameter("id", idLibro)
+                .getSingleResult();
+        } finally {
+            em.close();
+        }
+    }
+
     public long contarDisponibles(Integer idLibro) {
         EntityManager em = JpaUtil.crearEntityManager();
         try {

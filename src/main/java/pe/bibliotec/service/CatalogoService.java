@@ -43,7 +43,8 @@ public class CatalogoService {
                     l.getEditorial(), l.getAnioPublicacion(), l.getIsbn(),
                     libroDAO.ubicacion(l.getId()),
                     libroDAO.contarEjemplares(l.getId()),
-                    libroDAO.contarDisponibles(l.getId())));
+                    libroDAO.contarDisponibles(l.getId()),
+                    libroDAO.contarRegistrados(l.getId())));
         }
         return filas;
     }

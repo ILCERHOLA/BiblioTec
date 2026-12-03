@@ -142,7 +142,7 @@
                     <div class="acciones-fila">
                       <a class="btn btn-chico" href="${ctx}/gestion/libros?modo=ejemplares&id=${l.id}">Ejemplares</a>
                       <a class="btn btn-claro btn-chico" href="${ctx}/gestion/libros?modo=form&id=${l.id}">Editar</a>
-                      <c:if test="${l.ejemplares == 0}">
+                      <c:if test="${l.registrados == 0}">
                         <form method="post" action="${ctx}/gestion/libros">
                           <input type="hidden" name="accion" value="eliminarLibro">
                           <input type="hidden" name="id" value="${l.id}">
