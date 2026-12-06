@@ -2,7 +2,9 @@ package pe.bibliotec.util;
 
 import pe.bibliotec.service.AuthService;
 
+/** Programa de prueba manual de la autenticación de usuarios. */
 public class ProbarLogin {
+    /** Punto de entrada de la prueba manual. */
     public static void main(String[] args) {
         AuthService auth = new AuthService();
         try {

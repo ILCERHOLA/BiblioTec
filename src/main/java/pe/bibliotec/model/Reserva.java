@@ -14,6 +14,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+/** Entidad que representa la reserva de un ejemplar por un usuario, con su plazo de recojo (RN-08). */
 @Entity
 @Table(name = "reserva")
 public class Reserva {

@@ -1,5 +1,6 @@
 package pe.bibliotec.model;
 
+/** Estados posibles de una multa: pendiente o pagada. */
 public enum EstadoMulta {
     PENDIENTE("pendiente"),
     PAGADA("pagada");

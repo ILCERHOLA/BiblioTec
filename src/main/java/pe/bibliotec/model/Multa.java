@@ -14,6 +14,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+/** Entidad que representa la multa generada por un préstamo devuelto con retraso (RN-05). */
 @Entity
 @Table(name = "multa")
 public class Multa {

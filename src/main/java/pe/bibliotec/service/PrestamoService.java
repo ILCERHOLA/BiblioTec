@@ -32,6 +32,7 @@ public class PrestamoService {
     private final ReservaDAO reservaDAO = new ReservaDAO();
     private final ReservaService reservas = new ReservaService();
 
+    /** Fecha actual en la zona horaria de Lima. */
     public static LocalDate hoy() {
         return LocalDate.now(ZONA);
     }
@@ -269,18 +270,22 @@ public class PrestamoService {
 
     // ---- Consultas para las vistas ----
 
+    /** Lista los préstamos sin devolver, con su usuario y libro. */
     public List<Prestamo> prestamosActivos() {
         return lectura(dao::activos);
     }
 
+    /** Lista los préstamos sin devolver de un usuario. */
     public List<Prestamo> prestamosDeUsuario(Integer idUsuario) {
         return lectura(em -> dao.deUsuario(em, idUsuario));
     }
 
+    /** Lista todas las multas pendientes. */
     public List<Multa> multasPendientes() {
         return lectura(dao::multasPendientes);
     }
 
+    /** Lista las multas pendientes de un usuario. */
     public List<Multa> multasPendientesDeUsuario(Integer idUsuario) {
         return lectura(em -> dao.multasPendientesDeUsuario(em, idUsuario));
     }

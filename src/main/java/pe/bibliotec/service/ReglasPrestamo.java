@@ -44,6 +44,7 @@ public final class ReglasPrestamo {
         };
     }
 
+    /** Calcula la fecha de vencimiento de un préstamo según el rol del usuario (RN-03). */
     public static LocalDate fechaVencimiento(LocalDate inicio, Rol rol) {
         return inicio.plusDays(diasPrestamo(rol));
     }

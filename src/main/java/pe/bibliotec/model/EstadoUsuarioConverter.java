@@ -3,6 +3,7 @@ package pe.bibliotec.model;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 
+/** Convierte el estado del usuario entre el enum de Java y el valor en minúsculas de la base de datos. */
 @Converter
 public class EstadoUsuarioConverter implements AttributeConverter<EstadoUsuario, String> {
 

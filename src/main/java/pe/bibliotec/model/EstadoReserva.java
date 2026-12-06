@@ -1,5 +1,6 @@
 package pe.bibliotec.model;
 
+/** Estados posibles de una reserva: activa, cancelada, expirada o atendida. */
 public enum EstadoReserva {
     ACTIVA("activa"),
     ATENDIDA("atendida"),

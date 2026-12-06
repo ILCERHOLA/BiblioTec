@@ -26,6 +26,7 @@ public final class JpaUtil {
     private JpaUtil() {
     }
 
+    /** Devuelve la fábrica de EntityManager, creándola la primera vez. */
     public static synchronized EntityManagerFactory getEntityManagerFactory() {
         if (emf == null || !emf.isOpen()) {
             emf = Persistence.createEntityManagerFactory(UNIDAD, configuracion());
@@ -33,10 +34,12 @@ public final class JpaUtil {
         return emf;
     }
 
+    /** Crea un EntityManager nuevo; quien lo pide debe cerrarlo. */
     public static EntityManager crearEntityManager() {
         return getEntityManagerFactory().createEntityManager();
     }
 
+    /** Cierra la fábrica y libera las conexiones a la base de datos. */
     public static synchronized void cerrar() {
         if (emf != null && emf.isOpen()) {
             emf.close();

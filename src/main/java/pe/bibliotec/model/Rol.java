@@ -1,5 +1,6 @@
 package pe.bibliotec.model;
 
+/** Roles de usuario: estudiante, docente, bibliotecario y administrador (RN-10). */
 public enum Rol {
     ESTUDIANTE("estudiante"),
     DOCENTE("docente"),

@@ -6,8 +6,10 @@ import jakarta.persistence.EntityManager;
 import pe.bibliotec.model.Usuario;
 import pe.bibliotec.util.JpaUtil;
 
+/** Acceso a datos de usuarios (patrón DAO). */
 public class UsuarioDAO {
 
+    /** Busca un usuario por su código institucional. */
     public Optional<Usuario> buscarPorCodigo(String codigo) {
         EntityManager em = JpaUtil.crearEntityManager();
         try {

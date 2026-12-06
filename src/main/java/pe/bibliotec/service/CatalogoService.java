@@ -12,6 +12,7 @@ import pe.bibliotec.model.Libro;
 import pe.bibliotec.model.LibroCatalogo;
 import pe.bibliotec.model.LibroDetalle;
 
+/** Casos de uso de consulta del catálogo: búsqueda, filtro por categoría y detalle de un libro (RF-02, RF-03). */
 public class CatalogoService {
 
     private final LibroDAO libroDAO = new LibroDAO();
@@ -49,10 +50,12 @@ public class CatalogoService {
         return filas;
     }
 
+    /** Devuelve las categorías para el filtro del catálogo. */
     public List<Categoria> categorias() {
         return libroDAO.categorias();
     }
 
+    /** Devuelve el detalle de un libro con su disponibilidad, o vacío si no existe. */
     public Optional<LibroDetalle> detalle(Integer idLibro) {
         reservas.expirarVencidas();
         return libroDAO.porId(idLibro).map(l -> new LibroDetalle(

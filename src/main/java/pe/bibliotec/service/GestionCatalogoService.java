@@ -114,6 +114,7 @@ public class GestionCatalogoService {
         });
     }
 
+    /** Crea una categoría; el nombre es obligatorio y no puede repetirse. */
     public Categoria crearCategoria(String nombre, String descripcion) {
         String nombreLimpio = texto(nombre);
         if (nombreLimpio.isEmpty() || nombreLimpio.length() > 60) {
@@ -136,6 +137,7 @@ public class GestionCatalogoService {
         });
     }
 
+    /** Agrega un ejemplar disponible a un libro; el código de barras no puede repetirse. */
     public Ejemplar agregarEjemplar(Integer idLibro, String codigoBarras, String ubicacion) {
         String codigo = texto(codigoBarras);
         String ubic = texto(ubicacion);
@@ -184,6 +186,7 @@ public class GestionCatalogoService {
         });
     }
 
+    /** Lista todos los ejemplares de un libro, incluidos los dados de baja. */
     public List<Ejemplar> ejemplaresDeLibro(Integer idLibro) {
         EntityManager em = JpaUtil.crearEntityManager();
         try {

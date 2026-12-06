@@ -25,6 +25,7 @@ public class ReservaService {
     private final ReservaDAO dao = new ReservaDAO();
     private final PrestamoDAO prestamoDAO = new PrestamoDAO();
 
+    /** Fecha y hora actual en la zona horaria de Lima. */
     public static LocalDateTime ahora() {
         return LocalDateTime.now(ZONA);
     }
@@ -63,6 +64,7 @@ public class ReservaService {
         });
     }
 
+    /** Cancela una reserva activa del usuario y libera su ejemplar. */
     public void cancelar(Integer idReserva, Integer idUsuario) {
         enTransaccion(em -> {
             Reserva reserva = em.find(Reserva.class, idReserva, JpaUtil.bloqueo());
@@ -98,6 +100,7 @@ public class ReservaService {
         }
     }
 
+    /** Lista las reservas activas de un usuario. */
     public List<Reserva> activasDeUsuario(Integer idUsuario) {
         EntityManager em = JpaUtil.crearEntityManager();
         try {

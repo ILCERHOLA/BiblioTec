@@ -1,5 +1,6 @@
 package pe.bibliotec.model;
 
+/** Estados posibles de un ejemplar: disponible, prestado, reservado o de baja (RN-13). */
 public enum EstadoEjemplar {
     DISPONIBLE("disponible"),
     PRESTADO("prestado"),

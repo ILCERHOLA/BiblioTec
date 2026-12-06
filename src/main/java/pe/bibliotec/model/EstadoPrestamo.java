@@ -1,5 +1,6 @@
 package pe.bibliotec.model;
 
+/** Estados posibles de un préstamo: vigente, devuelto o vencido. */
 public enum EstadoPrestamo {
     VIGENTE("vigente"),
     DEVUELTO("devuelto"),

@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
+/** Cierra la sesión del usuario y lo devuelve a la pantalla de inicio de sesión. */
 @WebServlet("/logout")
 public class LogoutServlet extends HttpServlet {
 

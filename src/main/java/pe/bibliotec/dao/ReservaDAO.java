@@ -37,6 +37,7 @@ public class ReservaDAO {
                 .findFirst();
     }
 
+    /** Indica si el usuario ya tiene una reserva activa de algún ejemplar del libro (RN-09). */
     public boolean tieneActivaDelLibro(EntityManager em, Integer idUsuario, Integer idLibro) {
         Long total = em.createQuery(
                 "select count(r) from Reserva r "
@@ -48,6 +49,7 @@ public class ReservaDAO {
         return total > 0;
     }
 
+    /** Cuenta las reservas activas del usuario. */
     public long contarActivas(EntityManager em, Integer idUsuario) {
         return em.createQuery(
                 "select count(r) from Reserva r where r.usuario.id = :u and r.estado = :estado", Long.class)
