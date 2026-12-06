@@ -33,6 +33,7 @@ public class ReportesServlet extends HttpServlet {
             resp.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }
+        Flash.pasar(req); // mensaje de los avisos por correo
         LocalDate hoy = LocalDate.now(ZoneId.of("America/Lima"));
         LocalDate desde = fechaONula(req.getParameter("desde"));
         LocalDate hasta = fechaONula(req.getParameter("hasta"));

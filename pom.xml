@@ -73,6 +73,13 @@
       <version>0.4</version>
     </dependency>
 
+    <!-- Envio de correos (RF-12): Jakarta Mail con la implementacion Angus -->
+    <dependency>
+      <groupId>org.eclipse.angus</groupId>
+      <artifactId>angus-mail</artifactId>
+      <version>2.0.3</version>
+    </dependency>
+
     <!-- Pruebas -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>

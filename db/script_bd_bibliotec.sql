@@ -160,5 +160,23 @@ CREATE TABLE multa (
     REFERENCES prestamo (id_prestamo) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- Verificación: debe listar 9 tablas
+-- ---------------------------------------------------------------------
+-- 10. NOTIFICACION - avisos por correo ya enviados (RF-12, RN-12)
+--     La clave única (tipo, id_referencia) evita avisar dos veces lo mismo.
+-- ---------------------------------------------------------------------
+CREATE TABLE notificacion (
+  id_notificacion  INT         NOT NULL AUTO_INCREMENT,
+  tipo             VARCHAR(30) NOT NULL,
+  id_referencia    INT         NOT NULL,
+  id_usuario       INT         NOT NULL,
+  fecha_envio      DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  modo             VARCHAR(10) NOT NULL,
+  PRIMARY KEY (id_notificacion),
+  UNIQUE KEY uq_notificacion (tipo, id_referencia),
+  KEY idx_notificacion_usuario (id_usuario),
+  CONSTRAINT fk_notificacion_usuario FOREIGN KEY (id_usuario)
+    REFERENCES usuario (id_usuario) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+-- Verificación: debe listar 10 tablas
 SHOW TABLES;

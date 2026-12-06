@@ -18,6 +18,7 @@
     <class>pe.bibliotec.model.Multa</class>
     <class>pe.bibliotec.model.EstadoReservaConverter</class>
     <class>pe.bibliotec.model.Reserva</class>
+    <class>pe.bibliotec.model.Notificacion</class>
     <properties>
       <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
       <property name="hibernate.hikari.maximumPoolSize" value="10"/>
