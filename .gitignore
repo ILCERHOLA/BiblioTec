@@ -4,3 +4,6 @@ target/
 .project
 config.properties
 *.log
+respaldos/
+scripts/respaldo.cnf
+
