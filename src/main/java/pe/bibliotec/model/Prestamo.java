@@ -16,6 +16,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+/** Entidad que representa el préstamo de un ejemplar a un usuario, con sus fechas y su estado. */
 @Entity
 @Table(name = "prestamo")
 public class Prestamo {

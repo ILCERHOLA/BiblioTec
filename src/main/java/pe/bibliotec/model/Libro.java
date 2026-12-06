@@ -18,6 +18,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
+/** Entidad que representa un libro del catálogo, con su categoría y sus autores. */
 @Entity
 @Table(name = "libro")
 public class Libro {

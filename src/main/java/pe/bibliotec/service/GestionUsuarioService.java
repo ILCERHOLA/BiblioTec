@@ -59,6 +59,7 @@ public class GestionUsuarioService {
         }
     }
 
+    /** Busca un usuario por su identificador, o devuelve nulo si no existe. */
     public Usuario porId(Integer id) {
         EntityManager em = JpaUtil.crearEntityManager();
         try {
@@ -68,6 +69,7 @@ public class GestionUsuarioService {
         }
     }
 
+    /** Registra un usuario nuevo con su contraseña guardada con BCrypt (RN-10, RN-11). */
     public Usuario crear(Usuario actor, String codigo, String nombres, String apellidos,
                          String correo, Rol rol, String clave) {
         String cod = texto(codigo);
@@ -97,6 +99,7 @@ public class GestionUsuarioService {
         });
     }
 
+    /** Actualiza los datos y el rol de un usuario respetando los permisos del actor (RN-10). */
     public Usuario actualizar(Usuario actor, Integer id, String nombres, String apellidos,
                               String correo, Rol rol) {
         validarDatos(nombres, apellidos, correo);
@@ -119,6 +122,7 @@ public class GestionUsuarioService {
         });
     }
 
+    /** Suspende o reactiva una cuenta; nadie puede suspender la suya propia. */
     public Usuario cambiarEstado(Usuario actor, Integer id, EstadoUsuario nuevo) {
         return enTransaccion(em -> {
             Usuario u = existente(em, id);
@@ -131,6 +135,7 @@ public class GestionUsuarioService {
         });
     }
 
+    /** Asigna una contraseña nueva a un usuario, guardada con BCrypt. */
     public void restablecerClave(Usuario actor, Integer id, String clave) {
         validarClave(clave);
         enTransaccion(em -> {

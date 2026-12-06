@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/** Entidad que representa una categoría del catálogo. */
 @Entity
 @Table(name = "categoria")
 public class Categoria {

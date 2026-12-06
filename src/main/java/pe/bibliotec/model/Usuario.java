@@ -8,6 +8,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/** Entidad que representa a un usuario del sistema, con su rol y su estado. */
 @Entity
 @Table(name = "usuario")
 public class Usuario {

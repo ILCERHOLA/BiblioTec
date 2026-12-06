@@ -6,7 +6,9 @@ import pe.bibliotec.dao.LibroDAO;
 import pe.bibliotec.model.Autor;
 import pe.bibliotec.model.Libro;
 
+/** Programa de prueba manual que imprime el catálogo desde la base de datos. */
 public class ProbarCatalogo {
+    /** Punto de entrada de la prueba manual. */
     public static void main(String[] args) {
         LibroDAO dao = new LibroDAO();
         try {

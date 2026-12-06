@@ -7,6 +7,7 @@ import org.mindrot.jbcrypt.BCrypt;
 import pe.bibliotec.dao.UsuarioDAO;
 import pe.bibliotec.model.Usuario;
 
+/** Autenticación de usuarios con contraseñas BCrypt y control de intentos fallidos (RN-11). */
 public class AuthService {
 
     /** Compartido entre peticiones: el bloqueo debe valer para todas las sesiones. */

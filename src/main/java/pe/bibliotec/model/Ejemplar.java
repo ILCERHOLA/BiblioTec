@@ -11,6 +11,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+/** Entidad que representa un ejemplar físico de un libro, identificado por su código de barras. */
 @Entity
 @Table(name = "ejemplar")
 public class Ejemplar {

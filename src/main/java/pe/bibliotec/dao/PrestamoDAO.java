@@ -17,6 +17,7 @@ import pe.bibliotec.util.JpaUtil;
  */
 public class PrestamoDAO {
 
+    /** Busca un usuario por su código institucional. */
     public Optional<Usuario> usuarioPorCodigo(EntityManager em, String codigo) {
         return em.createQuery("select u from Usuario u where u.codigo = :codigo", Usuario.class)
                 .setParameter("codigo", codigo)
@@ -25,6 +26,7 @@ public class PrestamoDAO {
                 .findFirst();
     }
 
+    /** Busca un usuario por su identificador. */
     public Optional<Usuario> usuarioPorId(EntityManager em, Integer id) {
         return Optional.ofNullable(em.find(Usuario.class, id));
     }
@@ -59,6 +61,7 @@ public class PrestamoDAO {
         return total > 0;
     }
 
+    /** Indica si el usuario tiene alguna multa pendiente de pago (RN-06). */
     public boolean tieneMultaPendiente(EntityManager em, Integer idUsuario) {
         Long total = em.createQuery(
                 "select count(m) from Multa m "
@@ -69,6 +72,7 @@ public class PrestamoDAO {
         return total > 0;
     }
 
+    /** Busca la multa asociada a un préstamo, si existe. */
     public Optional<Multa> multaDePrestamo(EntityManager em, Integer idPrestamo) {
         return em.createQuery("select m from Multa m where m.prestamo.id = :id", Multa.class)
                 .setParameter("id", idPrestamo)
@@ -100,6 +104,7 @@ public class PrestamoDAO {
                 .getResultList();
     }
 
+    /** Lista todas las multas pendientes de pago. */
     public List<Multa> multasPendientes(EntityManager em) {
         return em.createQuery(
                 "select m from Multa m "
@@ -110,6 +115,7 @@ public class PrestamoDAO {
                 .getResultList();
     }
 
+    /** Lista las multas pendientes de un usuario. */
     public List<Multa> multasPendientesDeUsuario(EntityManager em, Integer idUsuario) {
         return em.createQuery(
                 "select m from Multa m "

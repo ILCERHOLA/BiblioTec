@@ -10,6 +10,7 @@ import pe.bibliotec.model.EstadoEjemplar;
 import pe.bibliotec.model.Libro;
 import pe.bibliotec.util.JpaUtil;
 
+/** Acceso a datos de libros, categorías y ejemplares (patrón DAO). Contiene las consultas del catálogo. */
 public class LibroDAO {
 
     /** Busca solo por texto (usado por la clase de prueba ProbarCatalogo). */
@@ -61,6 +62,7 @@ public class LibroDAO {
         }
     }
 
+    /** Devuelve todas las categorías ordenadas por nombre. */
     public List<Categoria> categorias() {
         EntityManager em = JpaUtil.crearEntityManager();
         try {
@@ -87,6 +89,7 @@ public class LibroDAO {
         }
     }
 
+    /** Cuenta los ejemplares del libro que no están dados de baja. */
     public long contarEjemplares(Integer idLibro) {
         EntityManager em = JpaUtil.crearEntityManager();
         try {
@@ -113,6 +116,7 @@ public class LibroDAO {
         }
     }
 
+    /** Cuenta los ejemplares del libro que están disponibles para prestar. */
     public long contarDisponibles(Integer idLibro) {
         EntityManager em = JpaUtil.crearEntityManager();
         try {

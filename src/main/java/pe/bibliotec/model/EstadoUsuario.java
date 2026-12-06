@@ -1,5 +1,6 @@
 package pe.bibliotec.model;
 
+/** Estados posibles de un usuario: activo o suspendido. */
 public enum EstadoUsuario {
     ACTIVO("activo"),
     SUSPENDIDO("suspendido");

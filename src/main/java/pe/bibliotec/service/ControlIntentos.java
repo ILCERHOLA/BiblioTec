@@ -26,10 +26,12 @@ public class ControlIntentos {
     private final Clock reloj;
     private final Map<String, Registro> registros = new HashMap<>();
 
+    /** Crea el control con el reloj del sistema. */
     public ControlIntentos() {
         this(Clock.systemUTC());
     }
 
+    /** Crea el control con un reloj dado; sirve para probar el bloqueo sin esperar. */
     public ControlIntentos(Clock reloj) {
         this.reloj = reloj;
     }
