@@ -94,4 +94,14 @@ public class Prestamo {
     public long getDiasRetraso() {
         return isVencido() ? ChronoUnit.DAYS.between(fechaVencimiento, hoy()) : 0;
     }
+
+    /** Devuelto despues de la fecha de vencimiento. */
+    public boolean isDevueltoConRetraso() {
+        return fechaDevolucion != null && fechaDevolucion.isAfter(fechaVencimiento);
+    }
+
+    /** Dias de retraso con que se devolvio (0 si se devolvio a tiempo o aun no se devuelve). */
+    public long getDiasRetrasoDevolucion() {
+        return isDevueltoConRetraso() ? ChronoUnit.DAYS.between(fechaVencimiento, fechaDevolucion) : 0;
+    }
 }

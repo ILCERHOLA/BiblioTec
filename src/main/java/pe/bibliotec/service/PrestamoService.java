@@ -268,6 +268,13 @@ public class PrestamoService {
                 .toList());
     }
 
+    /** RF-06: historial de prestamos ya devueltos del usuario, del mas reciente al mas antiguo. */
+    public List<Prestamo> historialDeUsuario(Integer idUsuario) {
+        return lectura(em -> dao.deUsuario(em, idUsuario).stream()
+                .filter(p -> p.getFechaDevolucion() != null)
+                .toList());
+    }
+
     // ---- Consultas para las vistas ----
 
     /** Lista los préstamos sin devolver, con su usuario y libro. */
