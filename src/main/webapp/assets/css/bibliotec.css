@@ -269,3 +269,11 @@ input:focus, select:focus { outline: 2px solid #9fb8e6; border-color: #7f9fd9; }
 
 /* ---------- Gestion de usuarios (RF-11) ---------- */
 .formulario select, .fila-inline select { text-transform: capitalize; }
+
+/* ---------- Reportes (RF-13) ---------- */
+.resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0 6px; }
+.resumen div { background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: 12px 16px; }
+.resumen strong { display: block; font-size: 22px; font-weight: 800; color: var(--azul); }
+.resumen span { font-size: 11px; color: var(--suave); }
+.subseccion-rep { font-size: 15px; font-weight: 800; color: var(--azul); margin: 22px 0 10px; }
+@media (max-width: 800px) { .resumen { grid-template-columns: repeat(2, 1fr); } }
