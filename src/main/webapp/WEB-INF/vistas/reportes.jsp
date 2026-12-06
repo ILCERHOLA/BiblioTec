@@ -20,6 +20,7 @@
       <h1 class="titulo">Reportes</h1>
       <p class="subtitulo">Préstamos de un periodo y libros más prestados.</p>
 
+      <c:if test="${not empty mensaje}"><div class="aviso aviso-ok"><c:out value="${mensaje}"/></div></c:if>
       <c:if test="${not empty error}"><div class="aviso aviso-error"><c:out value="${error}"/></div></c:if>
 
       <form method="get" action="${ctx}/gestion/reportes" class="fila-inline">
@@ -30,6 +31,14 @@
           <a class="btn btn-claro" href="${ctx}/gestion/reportes?desde=${desde}&hasta=${hasta}&formato=csv">Exportar CSV</a>
         </c:if>
       </form>
+
+      <div class="bloque">
+        <h2>Avisos por correo</h2>
+        <p class="subtitulo" style="margin-bottom:10px">Se envían solos cada hora: 48 horas antes del vencimiento de un préstamo y 6 horas antes de que termine el recojo de una reserva. También puedes revisarlos ahora.</p>
+        <form method="post" action="${ctx}/gestion/avisos">
+          <button type="submit" class="btn btn-naranja">Enviar avisos ahora</button>
+        </form>
+      </div>
 
       <c:if test="${not empty reporte}">
         <div class="resumen">
