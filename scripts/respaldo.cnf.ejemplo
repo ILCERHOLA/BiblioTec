@@ -1,0 +1,7 @@
+# Copie este archivo como respaldo.cnf y complete sus datos.
+# respaldo.cnf NO se sube a GitHub (esta en .gitignore).
+[client]
+user=root
+password=medina01
+host=localhost
+port=3306

@@ -38,6 +38,14 @@
       <artifactId>jakarta.servlet.jsp.jstl</artifactId>
       <version>3.0.1</version>
     </dependency>
+    
+    <!-- Jakarta Pages (JSP): la provee Tomcat 10.1, solo se necesita para compilar -->
+    <dependency>
+      <groupId>jakarta.servlet.jsp</groupId>
+      <artifactId>jakarta.servlet.jsp-api</artifactId>
+      <version>3.1.1</version>
+      <scope>provided</scope>
+    </dependency>
 
     <!-- Hibernate ORM (Jakarta Persistence) y pool HikariCP -->
     <dependency>
@@ -63,6 +71,13 @@
       <groupId>org.mindrot</groupId>
       <artifactId>jbcrypt</artifactId>
       <version>0.4</version>
+    </dependency>
+
+    <!-- Envio de correos (RF-12): Jakarta Mail con la implementacion Angus -->
+    <dependency>
+      <groupId>org.eclipse.angus</groupId>
+      <artifactId>angus-mail</artifactId>
+      <version>2.0.3</version>
     </dependency>
 
     <!-- Pruebas -->
@@ -91,6 +106,21 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.5.2</version>
+      </plugin>
+      <!-- RNF-05: documentacion Javadoc. Se genera a mano con: mvn javadoc:javadoc (queda en target/reports/apidocs) -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>3.11.2</version>
+        <configuration>
+          <encoding>UTF-8</encoding>
+          <docencoding>UTF-8</docencoding>
+          <charset>UTF-8</charset>
+          <doctitle>BiblioTec - API</doctitle>
+          <windowtitle>BiblioTec</windowtitle>
+          <!-- Revisa que el Javadoc este bien escrito; no exige comentar cada getter -->
+          <doclint>all,-missing</doclint>
+        </configuration>
       </plugin>
     </plugins>
   </build>
