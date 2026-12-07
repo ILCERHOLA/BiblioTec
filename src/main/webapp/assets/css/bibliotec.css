@@ -68,6 +68,12 @@ h1, h2, h3, p { margin: 0; }
 .barra-links a:hover, .barra-links button:hover { color: #fff; }
 .barra-links a.activo { color: #fff; border-bottom-color: #f0a030; }
 .barra-links form { margin: 0; }
+.idiomas { display: flex; gap: 4px; align-items: center; }
+.idiomas a, .barra-links .idiomas a { padding: 2px 7px; border: 1px solid transparent; border-radius: 4px; font-size: 12px; font-weight: 700; }
+.barra-links .idiomas a.activo { border-color: rgba(255, 255, 255, .5); border-bottom-color: rgba(255, 255, 255, .5); }
+.idiomas-login { justify-content: flex-end; margin-bottom: 8px; }
+.idiomas-login a { color: var(--suave); text-decoration: none; }
+.idiomas-login a.activo { color: var(--azul); border-color: var(--azul); }
 
 /* ---------- Contenido ---------- */
 .contenedor { max-width: 1040px; margin: 0 auto; padding: 28px 32px 48px; }
