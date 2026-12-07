@@ -23,7 +23,7 @@ public class AuthFilter implements Filter {
         HttpServletResponse resp = (HttpServletResponse) response;
 
         String ruta = req.getServletPath();
-        boolean publica = ruta.equals("/login") || ruta.startsWith("/assets/");
+        boolean publica = ruta.equals("/login") || ruta.equals("/idioma") || ruta.startsWith("/assets/");
 
         HttpSession ses = req.getSession(false);
         boolean autenticado = ses != null && ses.getAttribute("usuario") != null;

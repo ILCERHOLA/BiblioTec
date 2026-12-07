@@ -63,10 +63,14 @@ public class LoginServlet extends HttpServlet {
 
         // Sesión nueva al iniciar sesión (evita reutilizar una sesión anterior)
         HttpSession vieja = req.getSession(false);
+        Object idioma = vieja == null ? null : vieja.getAttribute(IdiomaServlet.ATRIBUTO);
         if (vieja != null) {
             vieja.invalidate();
         }
         HttpSession ses = req.getSession(true);
+        if (idioma != null) {
+            ses.setAttribute(IdiomaServlet.ATRIBUTO, idioma); // conserva el idioma elegido
+        }
         ses.setAttribute("usuario", usuario.get());
         resp.sendRedirect(req.getContextPath() + destino(usuario.get()));
     }

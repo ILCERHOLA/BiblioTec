@@ -13,6 +13,12 @@
     </cookie-config>
   </session-config>
 
+  <!-- Textos de las vistas (i18n): src/main/resources/i18n/mensajes_*.properties -->
+  <context-param>
+    <param-name>jakarta.servlet.jsp.jstl.fmt.localizationContext</param-name>
+    <param-value>i18n.mensajes</param-value>
+  </context-param>
+
   <welcome-file-list>
     <welcome-file>index.jsp</welcome-file>
   </welcome-file-list>

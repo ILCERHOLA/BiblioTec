@@ -1,12 +1,13 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <c:set var="ctx" value="${pageContext.request.contextPath}"/>
 <!DOCTYPE html>
-<html lang="es">
+<html lang="${idiomaActual}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BiblioTec · Catálogo</title>
+  <title>BiblioTec · <fmt:message key="catalogo.h1"/></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link href="${ctx}/assets/css/bibliotec.css" rel="stylesheet">
@@ -18,24 +19,24 @@
     <c:if test="${not empty error}"><div class="aviso aviso-error"><c:out value="${error}"/></div></c:if>
     <c:if test="${not usuario.activo}">
       <div class="aviso aviso-info">
-        Tu cuenta está suspendida por una multa pendiente. Puedes consultar el catálogo,
-        pero no solicitar préstamos hasta regularizarla.
+        <fmt:message key="catalogo.suspendida"/>
       </div>
     </c:if>
 
-    <h1 class="titulo">Catálogo de libros</h1>
-    <p class="subtitulo">Busca por título, autor o ISBN y elige un libro para ver su disponibilidad.</p>
+    <h1 class="titulo"><fmt:message key="catalogo.h1"/></h1>
+    <p class="subtitulo"><fmt:message key="catalogo.sub"/></p>
 
     <div class="filtros">
       <form method="get" action="${ctx}/catalogo">
         <div>
-          <label for="q">Buscar</label>
-          <input type="search" id="q" name="q" placeholder="Título, autor o ISBN" value="<c:out value='${q}'/>">
+          <label for="q"><fmt:message key="catalogo.buscar"/></label>
+          <fmt:message key="catalogo.placeholder" var="ph"/>
+          <input type="search" id="q" name="q" placeholder="<c:out value='${ph}'/>" value="<c:out value='${q}'/>">
         </div>
         <div>
-          <label for="categoria">Categoría</label>
+          <label for="categoria"><fmt:message key="catalogo.categoria"/></label>
           <select id="categoria" name="categoria" onchange="this.form.submit()">
-            <option value="">Todas</option>
+            <option value=""><fmt:message key="catalogo.todas"/></option>
             <c:forEach var="cat" items="${categorias}">
               <option value="${cat.id}" ${cat.id == categoriaSel ? 'selected' : ''}><c:out value="${cat.nombre}"/></option>
             </c:forEach>
@@ -53,17 +54,17 @@
             <span class="autor"><c:out value="${l.autores}"/></span>
             <c:choose>
               <c:when test="${l.disponibles > 0}">
-                <span class="disp disp-si">Disponible: ${l.disponibles} ${l.disponibles == 1 ? 'ejemplar' : 'ejemplares'}</span>
+                <span class="disp disp-si"><fmt:message key="${l.disponibles == 1 ? 'catalogo.disp.uno' : 'catalogo.disp.varios'}"><fmt:param>${l.disponibles}</fmt:param></fmt:message></span>
               </c:when>
               <c:otherwise>
-                <span class="disp disp-no">Sin ejemplares disponibles</span>
+                <span class="disp disp-no"><fmt:message key="catalogo.sinDisp"/></span>
               </c:otherwise>
             </c:choose>
           </span>
         </a>
       </c:forEach>
       <c:if test="${empty libros}">
-        <p class="vacio">No se encontraron libros con ese criterio.</p>
+        <p class="vacio"><fmt:message key="catalogo.vacio"/></p>
       </c:if>
     </div>
   </main>
